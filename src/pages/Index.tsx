@@ -1,4 +1,4 @@
-import { MapPin, CalendarCheck, TreePine, Trophy, BookOpen, Pill } from "lucide-react";
+import { MapPin, CalendarCheck, TreePine, Trophy, BookOpen, Pill, AlertTriangle, Trash2 } from "lucide-react";
 import { ActionCard } from "@/components/ui/action-card";
 import heroBanner from "@/assets/hero-banner.png";
 
@@ -9,6 +9,8 @@ const actions = [
   { icon: Pill, title: "Descarte Farmácias", description: "Canal para farmácias realizarem descarte correto de resíduos.", to: "/farmacias" },
   { icon: Trophy, title: "Ranking Sustentável", description: "Veja os bairros campeões em sustentabilidade.", to: "/ranking" },
   { icon: BookOpen, title: "Educação Ambiental", description: "Dicas e conteúdos para cuidar melhor do meio ambiente.", to: "/educacao" },
+  { icon: AlertTriangle, title: "Denúncia Irregular", description: "Denuncie descarte irregular com geolocalização.", to: "/denuncia" },
+  { icon: Trash2, title: "Limpeza de Terrenos", description: "Solicite limpeza de terrenos baldios.", to: "/terrenos" },
 ];
 
 const Index = () => {

@@ -10,6 +10,9 @@ const links = [
   { to: "/poda", label: "Poda" },
   { to: "/farmacias", label: "Farmácias" },
   { to: "/ranking", label: "Ranking" },
+  { to: "/educacao", label: "Educação" },
+  { to: "/denuncia", label: "Denúncia" },
+  { to: "/terrenos", label: "Terrenos" },
   { to: "/admin", label: "Painel" },
 ];
 
