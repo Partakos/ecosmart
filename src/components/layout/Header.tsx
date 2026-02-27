@@ -13,6 +13,7 @@ const links = [
   { to: "/educacao", label: "Educação" },
   { to: "/denuncia", label: "Denúncia" },
   { to: "/terrenos", label: "Terrenos" },
+  { to: "/residuos-comerciais", label: "Resíduos Comerciais" },
   { to: "/admin", label: "Painel" },
 ];
 

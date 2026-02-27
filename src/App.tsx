@@ -14,6 +14,7 @@ import AdminDashboard from "./pages/AdminDashboard";
 import EnvironmentalEducation from "./pages/EnvironmentalEducation";
 import IrregularDisposal from "./pages/IrregularDisposal";
 import VacantLotCleanup from "./pages/VacantLotCleanup";
+import CommercialWaste from "./pages/CommercialWaste";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -36,6 +37,7 @@ const App = () => (
               <Route path="/educacao" element={<EnvironmentalEducation />} />
               <Route path="/denuncia" element={<IrregularDisposal />} />
               <Route path="/terrenos" element={<VacantLotCleanup />} />
+              <Route path="/residuos-comerciais" element={<CommercialWaste />} />
               <Route path="/admin" element={<AdminDashboard />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
