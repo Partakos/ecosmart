@@ -1,4 +1,4 @@
-import { MapPin, CalendarCheck, TreePine, Trophy, BookOpen, Pill, AlertTriangle, Trash2 } from "lucide-react";
+import { MapPin, CalendarCheck, TreePine, Trophy, BookOpen, Pill, AlertTriangle, Trash2, Beef } from "lucide-react";
 import { ActionCard } from "@/components/ui/action-card";
 import heroBanner from "@/assets/hero-banner.png";
 
@@ -11,6 +11,7 @@ const actions = [
   { icon: BookOpen, title: "Educação Ambiental", description: "Dicas e conteúdos para cuidar melhor do meio ambiente.", to: "/educacao" },
   { icon: AlertTriangle, title: "Denúncia Irregular", description: "Denuncie descarte irregular com geolocalização.", to: "/denuncia" },
   { icon: Trash2, title: "Limpeza de Terrenos", description: "Solicite limpeza de terrenos baldios.", to: "/terrenos" },
+  { icon: Beef, title: "Resíduo Comercial", description: "Gestão de resíduos orgânicos para frigoríficos e restaurantes.", to: "/residuos-comerciais" },
 ];
 
 const Index = () => {
