@@ -16,6 +16,11 @@ import IrregularDisposal from "./pages/IrregularDisposal";
 import VacantLotCleanup from "./pages/VacantLotCleanup";
 import CommercialWaste from "./pages/CommercialWaste";
 import ScheduleCollection from "./pages/ScheduleCollection";
+import ConstructionWaste from "./pages/ConstructionWaste";
+import EcoBoat from "./pages/EcoBoat";
+import CanalCleanup from "./pages/CanalCleanup";
+import CidadeLimpa from "./pages/CidadeLimpa";
+import BulkyCollection from "./pages/BulkyCollection";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -31,15 +36,20 @@ const App = () => (
           <main className="flex-1">
             <Routes>
               <Route path="/" element={<Index />} />
+              <Route path="/ecopontos" element={<EcoPoints />} />
+              <Route path="/agendar-coleta" element={<ScheduleCollection />} />
               <Route path="/poda" element={<TreePruning />} />
               <Route path="/farmacias" element={<Pharmacies />} />
-              <Route path="/ecopontos" element={<EcoPoints />} />
               <Route path="/ranking" element={<Ranking />} />
               <Route path="/educacao" element={<EnvironmentalEducation />} />
               <Route path="/denuncia" element={<IrregularDisposal />} />
               <Route path="/terrenos" element={<VacantLotCleanup />} />
               <Route path="/residuos-comerciais" element={<CommercialWaste />} />
-              <Route path="/agendar-coleta" element={<ScheduleCollection />} />
+              <Route path="/entulho" element={<ConstructionWaste />} />
+              <Route path="/ecoboat" element={<EcoBoat />} />
+              <Route path="/canais" element={<CanalCleanup />} />
+              <Route path="/cidade-limpa" element={<CidadeLimpa />} />
+              <Route path="/volumosos" element={<BulkyCollection />} />
               <Route path="/admin" element={<AdminDashboard />} />
               <Route path="*" element={<NotFound />} />
             </Routes>

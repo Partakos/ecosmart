@@ -62,183 +62,172 @@ export default function Pharmacies() {
         </p>
       </div>
 
-      <Tabs defaultValue="ponto-verde" className="space-y-6">
-        <TabsList className="grid w-full grid-cols-2 h-12">
-          <TabsTrigger value="ponto-verde" className="text-base">💊 Farmácias Ponto Verde</TabsTrigger>
-          <TabsTrigger value="upa" className="text-base">🏥 UPA — Saúde Pública</TabsTrigger>
+      <Tabs defaultValue="descarte" className="space-y-6">
+        <TabsList className="grid w-full grid-cols-3 h-12">
+          <TabsTrigger value="descarte" className="text-sm sm:text-base">💊 Descarte de Medicamento</TabsTrigger>
+          <TabsTrigger value="cadastro" className="text-sm sm:text-base">🏢 Cadastro de Farmácia</TabsTrigger>
+          <TabsTrigger value="upa" className="text-sm sm:text-base">🏥 Descarte UPAs</TabsTrigger>
         </TabsList>
 
-        {/* ════════ ABA 1: FARMÁCIAS PONTO VERDE ════════ */}
-        <TabsContent value="ponto-verde" className="space-y-6">
-          {/* Sub-tabs */}
-          <Tabs defaultValue="mapa">
-            <TabsList className="grid w-full grid-cols-3 h-10">
-              <TabsTrigger value="mapa">📍 Mapa</TabsTrigger>
-              <TabsTrigger value="ranking-farm">🏆 Ranking</TabsTrigger>
-              <TabsTrigger value="cadastro-farm">🏢 Cadastro</TabsTrigger>
-            </TabsList>
+        {/* ════════ ABA 1: DESCARTE DE MEDICAMENTO ════════ */}
+        <TabsContent value="descarte" className="space-y-6">
+          <p className="text-sm text-muted-foreground">
+            Encontre a farmácia certificada mais próxima para descartar medicamentos vencidos de forma segura. Todas possuem coletor inteligente identificado.
+          </p>
 
-            {/* Mapa das Farmácias */}
-            <TabsContent value="mapa" className="space-y-4 mt-4">
-              <p className="text-sm text-muted-foreground">
-                Farmácias certificadas que recebem medicamentos vencidos da população com coletor inteligente identificado.
-              </p>
-              {farmaciasPontoVerde.map((f) => (
-                <Card key={f.cnpj} className="eco-card">
-                  <CardContent className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 py-5">
-                    <div className="space-y-1 flex-1">
-                      <div className="flex items-center gap-2">
-                        <h3 className="font-display font-bold">{f.name}</h3>
-                        <Badge variant="outline" className="bg-primary/10 text-primary border-primary/30 text-xs">
-                          <Shield className="h-3 w-3 mr-1" /> Certificada
-                        </Badge>
-                      </div>
-                      <div className="flex items-center gap-1 text-sm text-muted-foreground">
-                        <MapPin className="h-3.5 w-3.5" /> {f.address}
-                      </div>
-                      <div className="flex items-center gap-4 mt-2 text-xs text-muted-foreground">
-                        <span className="flex items-center gap-1"><Clock className="h-3.5 w-3.5" /> {f.horario}</span>
-                        <span className="flex items-center gap-1"><Pill className="h-3.5 w-3.5" /> {f.devolutions} devoluções</span>
-                      </div>
-                    </div>
-                    <div className="flex flex-col items-end gap-2">
-                      <CapacityIndicator level={f.capacity} showBar />
-                      <span className="text-xs text-muted-foreground">Capacidade do coletor</span>
-                      <Button variant="outline" size="sm" className="gap-1">
-                        Navegar <ArrowRight className="h-4 w-4" />
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </TabsContent>
+          {/* Meta da cidade */}
+          <Card className="eco-card">
+            <CardContent className="py-6">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-sm font-medium">Meta mensal da cidade: 2.000 devoluções</span>
+                <span className="text-sm font-bold text-primary">1.117 / 2.000</span>
+              </div>
+              <Progress value={55.8} className="h-3" />
+              <p className="text-xs text-muted-foreground mt-2">55,8% da meta atingida — continue descartando corretamente!</p>
+            </CardContent>
+          </Card>
 
-            {/* Ranking das Farmácias */}
-            <TabsContent value="ranking-farm" className="space-y-4 mt-4">
-              <Card className="eco-card">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2"><TrendingUp className="h-5 w-5 text-primary" /> Ranking Farmácias Ponto Verde</CardTitle>
-                  <CardDescription>Farmácias que mais receberam devoluções de medicamentos da população.</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  {farmaciasPontoVerde.map((f, i) => (
-                    <div key={f.cnpj} className="flex items-center gap-4 rounded-lg border border-border p-4">
-                      <div className={`flex h-10 w-10 items-center justify-center rounded-full font-bold text-lg ${i === 0 ? "bg-yellow-400/20 text-yellow-600" : i === 1 ? "bg-muted text-muted-foreground" : i === 2 ? "bg-orange-400/20 text-orange-600" : "bg-secondary text-secondary-foreground"}`}>
-                        {f.ranking}º
-                      </div>
-                      <div className="flex-1">
-                        <h4 className="font-semibold text-sm">{f.name}</h4>
-                        <p className="text-xs text-muted-foreground">{f.address}</p>
-                      </div>
-                      <div className="text-right">
-                        <p className="font-display font-bold text-lg text-primary">{f.devolutions}</p>
-                        <p className="text-xs text-muted-foreground">devoluções</p>
-                      </div>
-                      {i < 3 && (
-                        <div className="text-2xl">{i === 0 ? "🥇" : i === 1 ? "🥈" : "🥉"}</div>
-                      )}
-                    </div>
-                  ))}
-                </CardContent>
-              </Card>
-              <Card className="eco-card">
-                <CardContent className="py-6">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-sm font-medium">Meta mensal da cidade: 2.000 devoluções</span>
-                    <span className="text-sm font-bold text-primary">1.117 / 2.000</span>
+          {/* Listagem de farmácias */}
+          {farmaciasPontoVerde.map((f) => (
+            <Card key={f.cnpj} className="eco-card">
+              <CardContent className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 py-5">
+                <div className="space-y-1 flex-1">
+                  <div className="flex items-center gap-2">
+                    <h3 className="font-display font-bold">{f.name}</h3>
+                    <Badge variant="outline" className="bg-primary/10 text-primary border-primary/30 text-xs">
+                      <Shield className="h-3 w-3 mr-1" /> Certificada
+                    </Badge>
                   </div>
-                  <Progress value={55.8} className="h-3" />
-                  <p className="text-xs text-muted-foreground mt-2">55,8% da meta atingida — continue descartando corretamente!</p>
-                </CardContent>
-              </Card>
-            </TabsContent>
+                  <div className="flex items-center gap-1 text-sm text-muted-foreground">
+                    <MapPin className="h-3.5 w-3.5" /> {f.address}
+                  </div>
+                  <div className="flex items-center gap-4 mt-2 text-xs text-muted-foreground">
+                    <span className="flex items-center gap-1"><Clock className="h-3.5 w-3.5" /> {f.horario}</span>
+                    <span className="flex items-center gap-1"><Pill className="h-3.5 w-3.5" /> {f.devolutions} devoluções</span>
+                  </div>
+                </div>
+                <div className="flex flex-col items-end gap-2">
+                  <CapacityIndicator level={f.capacity} showBar />
+                  <span className="text-xs text-muted-foreground">Capacidade do coletor</span>
+                  <Button variant="outline" size="sm" className="gap-1">
+                    Navegar <ArrowRight className="h-4 w-4" />
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
 
-            {/* Cadastro de Nova Farmácia */}
-            <TabsContent value="cadastro-farm" className="mt-4">
-              {cadastroFarmacia ? (
-                <Card className="eco-card text-center">
-                  <CardContent className="py-12 space-y-4">
-                    <CheckCircle2 className="mx-auto h-16 w-16 text-primary" />
-                    <h2 className="font-display text-2xl font-bold">Farmácia Cadastrada!</h2>
-                    <p className="text-muted-foreground">Sua farmácia agora é uma Ponto Verde oficial.</p>
-                    <div className="flex flex-wrap justify-center gap-4 mt-6">
-                      <div className="flex items-center gap-2 rounded-lg bg-secondary px-4 py-2">
-                        <FileCheck className="h-5 w-5 text-primary" />
-                        <span className="text-sm font-medium">Certificado Digital</span>
-                      </div>
-                      <div className="flex items-center gap-2 rounded-lg bg-secondary px-4 py-2">
-                        <Award className="h-5 w-5 text-accent" />
-                        <span className="text-sm font-medium">Selo Farmácia Ponto Verde</span>
-                      </div>
-                      <div className="flex items-center gap-2 rounded-lg bg-secondary px-4 py-2">
-                        <Shield className="h-5 w-5 text-primary" />
-                        <span className="text-sm font-medium">Coletor Inteligente</span>
-                      </div>
-                    </div>
-                    <Button variant="outline" className="mt-4" onClick={() => setCadastroFarmacia(false)}>Novo cadastro</Button>
-                  </CardContent>
-                </Card>
-              ) : (
-                <Card className="eco-card">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2"><Building2 className="h-5 w-5 text-primary" /> Cadastro Farmácia Ponto Verde</CardTitle>
-                    <CardDescription>Torne sua farmácia uma parceira ambiental da cidade. Receba coletor inteligente e certificação.</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); setCadastroFarmacia(true); toast.success("Farmácia cadastrada como Ponto Verde!"); }}>
-                      <div className="grid gap-4 sm:grid-cols-2">
-                        <div className="space-y-2">
-                          <Label>Nome da Farmácia</Label>
-                          <Input placeholder="Farmácia Saúde Total" required />
-                        </div>
-                        <div className="space-y-2">
-                          <Label>CNPJ</Label>
-                          <Input placeholder="00.000.000/0001-00" required />
-                        </div>
-                      </div>
-                      <div className="grid gap-4 sm:grid-cols-2">
-                        <div className="space-y-2">
-                          <Label>Endereço completo</Label>
-                          <Input placeholder="Av. Fernandes Lima, 1200 — Farol" required />
-                        </div>
-                        <div className="space-y-2">
-                          <Label>Horário de recebimento</Label>
-                          <Input placeholder="08h às 20h" required />
-                        </div>
-                      </div>
-                      <div className="grid gap-4 sm:grid-cols-2">
-                        <div className="space-y-2">
-                          <Label>Responsável técnico</Label>
-                          <Input placeholder="Nome do farmacêutico" required />
-                        </div>
-                        <div className="space-y-2">
-                          <Label>Telefone</Label>
-                          <Input placeholder="(82) 99999-0000" required />
-                        </div>
-                      </div>
-                      <div className="space-y-2">
-                        <Label>Tipos de medicamentos aceitos</Label>
-                        <div className="grid grid-cols-2 gap-2">
-                          {["Comprimidos vencidos", "Líquidos / xaropes", "Pomadas e cremes", "Antibióticos"].map((t) => (
-                            <label key={t} className="flex items-center gap-2 rounded-lg border border-border p-3 cursor-pointer hover:bg-muted transition-colors">
-                              <input type="checkbox" className="rounded border-primary text-primary" />
-                              <span className="text-sm">{t}</span>
-                            </label>
-                          ))}
-                        </div>
-                      </div>
-                      <Button type="submit" className="w-full gap-2 py-6 text-base">
-                        <CalendarCheck className="h-5 w-5" /> Cadastrar Farmácia Ponto Verde
-                      </Button>
-                    </form>
-                  </CardContent>
-                </Card>
-              )}
-            </TabsContent>
-          </Tabs>
+          {/* Ranking */}
+          <Card className="eco-card">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2"><TrendingUp className="h-5 w-5 text-primary" /> Ranking Farmácias Ponto Verde</CardTitle>
+              <CardDescription>Farmácias que mais receberam devoluções de medicamentos da população.</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              {farmaciasPontoVerde.map((f, i) => (
+                <div key={f.cnpj} className="flex items-center gap-4 rounded-lg border border-border p-4">
+                  <div className={`flex h-10 w-10 items-center justify-center rounded-full font-bold text-lg ${i === 0 ? "bg-yellow-400/20 text-yellow-600" : i === 1 ? "bg-muted text-muted-foreground" : i === 2 ? "bg-orange-400/20 text-orange-600" : "bg-secondary text-secondary-foreground"}`}>
+                    {f.ranking}º
+                  </div>
+                  <div className="flex-1">
+                    <h4 className="font-semibold text-sm">{f.name}</h4>
+                    <p className="text-xs text-muted-foreground">{f.address}</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="font-display font-bold text-lg text-primary">{f.devolutions}</p>
+                    <p className="text-xs text-muted-foreground">devoluções</p>
+                  </div>
+                  {i < 3 && <div className="text-2xl">{i === 0 ? "🥇" : i === 1 ? "🥈" : "🥉"}</div>}
+                </div>
+              ))}
+            </CardContent>
+          </Card>
         </TabsContent>
 
-        {/* ════════ ABA 2: UPA — SAÚDE PÚBLICA ════════ */}
+        {/* ════════ ABA 2: CADASTRO DE FARMÁCIA ════════ */}
+        <TabsContent value="cadastro">
+          {cadastroFarmacia ? (
+            <Card className="eco-card text-center">
+              <CardContent className="py-12 space-y-4">
+                <CheckCircle2 className="mx-auto h-16 w-16 text-primary" />
+                <h2 className="font-display text-2xl font-bold">Farmácia Cadastrada!</h2>
+                <p className="text-muted-foreground">Sua farmácia agora é uma Ponto Verde oficial.</p>
+                <div className="flex flex-wrap justify-center gap-4 mt-6">
+                  <div className="flex items-center gap-2 rounded-lg bg-secondary px-4 py-2">
+                    <FileCheck className="h-5 w-5 text-primary" />
+                    <span className="text-sm font-medium">Certificado Digital</span>
+                  </div>
+                  <div className="flex items-center gap-2 rounded-lg bg-secondary px-4 py-2">
+                    <Award className="h-5 w-5 text-accent" />
+                    <span className="text-sm font-medium">Selo Farmácia Ponto Verde</span>
+                  </div>
+                  <div className="flex items-center gap-2 rounded-lg bg-secondary px-4 py-2">
+                    <Shield className="h-5 w-5 text-primary" />
+                    <span className="text-sm font-medium">Coletor Inteligente</span>
+                  </div>
+                </div>
+                <Button variant="outline" className="mt-4" onClick={() => setCadastroFarmacia(false)}>Novo cadastro</Button>
+              </CardContent>
+            </Card>
+          ) : (
+            <Card className="eco-card">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2"><Building2 className="h-5 w-5 text-primary" /> Cadastro Farmácia Ponto Verde</CardTitle>
+                <CardDescription>Torne sua farmácia uma parceira ambiental da cidade. Receba coletor inteligente e certificação.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); setCadastroFarmacia(true); toast.success("Farmácia cadastrada como Ponto Verde!"); }}>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="space-y-2">
+                      <Label>Nome da Farmácia</Label>
+                      <Input placeholder="Farmácia Saúde Total" required />
+                    </div>
+                    <div className="space-y-2">
+                      <Label>CNPJ</Label>
+                      <Input placeholder="00.000.000/0001-00" required />
+                    </div>
+                  </div>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="space-y-2">
+                      <Label>Endereço completo</Label>
+                      <Input placeholder="Av. Fernandes Lima, 1200 — Farol" required />
+                    </div>
+                    <div className="space-y-2">
+                      <Label>Horário de recebimento</Label>
+                      <Input placeholder="08h às 20h" required />
+                    </div>
+                  </div>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="space-y-2">
+                      <Label>Responsável técnico</Label>
+                      <Input placeholder="Nome do farmacêutico" required />
+                    </div>
+                    <div className="space-y-2">
+                      <Label>Telefone</Label>
+                      <Input placeholder="(82) 99999-0000" required />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Tipos de medicamentos aceitos</Label>
+                    <div className="grid grid-cols-2 gap-2">
+                      {["Comprimidos vencidos", "Líquidos / xaropes", "Pomadas e cremes", "Antibióticos"].map((t) => (
+                        <label key={t} className="flex items-center gap-2 rounded-lg border border-border p-3 cursor-pointer hover:bg-muted transition-colors">
+                          <input type="checkbox" className="rounded border-primary text-primary" />
+                          <span className="text-sm">{t}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+                  <Button type="submit" className="w-full gap-2 py-6 text-base">
+                    <CalendarCheck className="h-5 w-5" /> Cadastrar Farmácia Ponto Verde
+                  </Button>
+                </form>
+              </CardContent>
+            </Card>
+          )}
+        </TabsContent>
+
+        {/* ════════ ABA 3: DESCARTE UPAs ════════ */}
         <TabsContent value="upa" className="space-y-6">
           <Tabs defaultValue="unidades">
             <TabsList className="grid w-full grid-cols-3 h-10">
@@ -314,30 +303,12 @@ export default function Pharmacies() {
                         <span className="text-xs text-muted-foreground">{r.data}</span>
                       </div>
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm">
-                        <div>
-                          <span className="text-xs text-muted-foreground">UPA</span>
-                          <p className="font-medium">{r.upa}</p>
-                        </div>
-                        <div>
-                          <span className="text-xs text-muted-foreground">Origem</span>
-                          <p className="font-medium">{r.origem}</p>
-                        </div>
-                        <div>
-                          <span className="text-xs text-muted-foreground">Volume</span>
-                          <p className="font-medium">{r.volume}</p>
-                        </div>
-                        <div>
-                          <span className="text-xs text-muted-foreground">Responsável</span>
-                          <p className="font-medium">{r.responsavel}</p>
-                        </div>
-                        <div>
-                          <span className="text-xs text-muted-foreground">Coletora</span>
-                          <p className="font-medium flex items-center gap-1"><Truck className="h-3.5 w-3.5" /> {r.coletora}</p>
-                        </div>
-                        <div>
-                          <span className="text-xs text-muted-foreground">Destino Final</span>
-                          <p className="font-medium text-primary">{r.destino}</p>
-                        </div>
+                        <div><span className="text-xs text-muted-foreground">UPA</span><p className="font-medium">{r.upa}</p></div>
+                        <div><span className="text-xs text-muted-foreground">Origem</span><p className="font-medium">{r.origem}</p></div>
+                        <div><span className="text-xs text-muted-foreground">Volume</span><p className="font-medium">{r.volume}</p></div>
+                        <div><span className="text-xs text-muted-foreground">Responsável</span><p className="font-medium">{r.responsavel}</p></div>
+                        <div><span className="text-xs text-muted-foreground">Coletora</span><p className="font-medium flex items-center gap-1"><Truck className="h-3.5 w-3.5" /> {r.coletora}</p></div>
+                        <div><span className="text-xs text-muted-foreground">Destino Final</span><p className="font-medium text-primary">{r.destino}</p></div>
                       </div>
                     </div>
                   ))}
@@ -374,9 +345,7 @@ export default function Pharmacies() {
                           <Select>
                             <SelectTrigger><SelectValue placeholder="Selecione a UPA" /></SelectTrigger>
                             <SelectContent>
-                              {upas.map((u) => (
-                                <SelectItem key={u.name} value={u.name}>{u.name}</SelectItem>
-                              ))}
+                              {upas.map((u) => (<SelectItem key={u.name} value={u.name}>{u.name}</SelectItem>))}
                             </SelectContent>
                           </Select>
                         </div>

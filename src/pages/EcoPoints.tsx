@@ -4,12 +4,17 @@ import { Card, CardContent } from "@/components/ui/card";
 import { CapacityIndicator } from "@/components/ui/capacity-indicator";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
+const HORARIO_FUNCIONAMENTO = "Domingo a Domingo, das 6h às 18h";
+
 const ecopontos = [
-  { id: 1, name: "Ecoponto Jatiúca", address: "Av. Álvaro Otacílio, 3200", capacity: "high" as const, types: ["Reciclável", "Eletrônico", "Óleo"], lat: -9.65, lng: -35.71 },
-  { id: 2, name: "Ecoponto Ponta Verde", address: "Rua Jangadeiros, 800", capacity: "low" as const, types: ["Reciclável", "Orgânico"], lat: -9.66, lng: -35.72 },
-  { id: 3, name: "Ecoponto Farol", address: "Rua do Sol, 1500", capacity: "medium" as const, types: ["Reciclável", "Resíduos de Saúde"], lat: -9.67, lng: -35.73 },
-  { id: 4, name: "Ecoponto Benedito Bentes", address: "Conj. José Tenório, s/n", capacity: "low" as const, types: ["Reciclável", "Entulho", "Pneu"], lat: -9.60, lng: -35.77 },
-  { id: 5, name: "Ecoponto Tabuleiro", address: "Av. Menino Marcelo, 2200", capacity: "medium" as const, types: ["Reciclável", "Óleo", "Eletrônico"], lat: -9.62, lng: -35.75 },
+  { id: 1, name: "Ecoponto Pajuçara", address: "Rua Campos Teixeira, nº 476 — Pajuçara", capacity: "medium" as const, types: ["Reciclável", "Eletrônico", "Óleo"] },
+  { id: 2, name: "Ecoponto Tabuleiro", address: "Rua Botafogo, por trás do Posto de Saúde Dr. Ib Gatto Falcão — Tabuleiro", capacity: "low" as const, types: ["Reciclável", "Entulho", "Pneu"] },
+  { id: 3, name: "Ecoponto Dique Estrada", address: "Av. Governador Teobaldo Barbosa — Vergel do Lago", capacity: "medium" as const, types: ["Reciclável", "Orgânico", "Óleo"] },
+  { id: 4, name: "Ecoponto Santa Lúcia", address: "Avenida Oswaldo Ramos, 912 — Jardim Petrópolis", capacity: "low" as const, types: ["Reciclável", "Eletrônico"] },
+  { id: 5, name: "Ecoponto Gruta de Lourdes", address: "Rua Antônio Menezes de Araújo Lemos, 143 — Gruta de Lourdes", capacity: "high" as const, types: ["Reciclável", "Entulho", "Eletrônico"] },
+  { id: 6, name: "Ecoponto Santa Maria", address: "Av. Lourival Melo Mota, Conj. Santa Maria, s/n — Cidade Universitária", capacity: "low" as const, types: ["Reciclável", "Óleo", "Pneu"] },
+  { id: 7, name: "PDR Feitosa", address: "Rua André Cardoso Borba, 366/394 — Feitosa", capacity: "medium" as const, types: ["Reciclável", "Orgânico"] },
+  { id: 8, name: "Ecoponto Petrópolis", address: "Avenida Jorge de Lima — Petrópolis", capacity: "low" as const, types: ["Reciclável", "Eletrônico", "Entulho"] },
 ];
 
 export default function EcoPoints() {
@@ -18,6 +23,7 @@ export default function EcoPoints() {
       <div className="mb-8 text-center">
         <h1 className="font-display text-3xl font-bold">📍 Mapa de Ecopontos</h1>
         <p className="text-muted-foreground mt-2">Encontre o ecoponto mais próximo e veja a lotação em tempo real.</p>
+        <p className="text-sm text-primary font-medium mt-1">🕐 {HORARIO_FUNCIONAMENTO}</p>
       </div>
 
       {/* Filters */}
