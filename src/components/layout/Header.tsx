@@ -7,13 +7,17 @@ import { Button } from "@/components/ui/button";
 const links = [
   { to: "/", label: "Início" },
   { to: "/ecopontos", label: "Ecopontos" },
+  { to: "/agendar-coleta", label: "Coleta" },
+  { to: "/entulho", label: "Entulho" },
+  { to: "/volumosos", label: "Volumosos" },
+  { to: "/ecoboat", label: "EcoBoat" },
+  { to: "/canais", label: "Canais" },
+  { to: "/cidade-limpa", label: "Cidade Limpa" },
+  { to: "/farmacias", label: "Saúde" },
+  { to: "/residuos-comerciais", label: "Comercial" },
   { to: "/poda", label: "Poda" },
-  { to: "/farmacias", label: "Farmácias" },
   { to: "/ranking", label: "Ranking" },
   { to: "/educacao", label: "Educação" },
-  { to: "/denuncia", label: "Denúncia" },
-  { to: "/terrenos", label: "Terrenos" },
-  { to: "/residuos-comerciais", label: "Resíduos Comerciais" },
   { to: "/admin", label: "Painel" },
 ];
 
@@ -34,13 +38,13 @@ export function Header() {
         </Link>
 
         {/* Desktop */}
-        <nav className="hidden md:flex items-center gap-1">
+        <nav className="hidden lg:flex items-center gap-0.5">
           {links.map((l) => (
             <Link
               key={l.to}
               to={l.to}
               className={cn(
-                "px-3 py-2 rounded-lg text-sm font-medium transition-colors",
+                "px-2.5 py-2 rounded-lg text-xs font-medium transition-colors",
                 location.pathname === l.to
                   ? "bg-primary/10 text-primary"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -52,14 +56,14 @@ export function Header() {
         </nav>
 
         {/* Mobile toggle */}
-        <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setOpen(!open)}>
+        <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(!open)}>
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </Button>
       </div>
 
       {/* Mobile menu */}
       {open && (
-        <nav className="md:hidden border-t bg-card animate-fade-in">
+        <nav className="lg:hidden border-t bg-card animate-fade-in">
           <div className="container flex flex-col py-3 gap-1">
             {links.map((l) => (
               <Link
