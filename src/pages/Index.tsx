@@ -3,6 +3,7 @@ import { ActionCard } from "@/components/ui/action-card";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import heroBanner from "@/assets/hero-banner.png";
+import logoPrefeitura from "@/assets/logo-prefeitura.png";
 
 const actions = [
   { icon: MapPin, title: "Encontrar Ecoponto", description: "Localize o ponto de coleta mais próximo com mapa em tempo real.", to: "/ecopontos" },
@@ -39,7 +40,7 @@ const Index = () => {
         <div className="container relative z-10 flex flex-col items-center text-center gap-6">
           <div className="flex items-center gap-2 rounded-full bg-primary-foreground/15 px-4 py-1.5 text-sm font-medium text-primary-foreground backdrop-blur-sm">
             <Leaf className="h-4 w-4" />
-            Programa Maceió Sustentável 2030
+            Programa Maceió Sustentável 2026
           </div>
           <h1 className="font-display text-4xl md:text-6xl font-extrabold text-primary-foreground leading-tight text-balance">
             Cidade limpa,<br />futuro forte.
@@ -55,9 +56,12 @@ const Index = () => {
               <CalendarCheck className="h-5 w-5" /> Agendar Coleta
             </a>
           </div>
-          <p className="text-xs text-primary-foreground/60 mt-2">
-            Prefeitura de Maceió — Secretaria de Desenvolvimento Sustentável e Limpeza Urbana
-          </p>
+          <div className="flex flex-col items-center gap-3 mt-4">
+            <img src={logoPrefeitura} alt="Logotipo Prefeitura de Maceió" className="h-16 md:h-20 object-contain drop-shadow-lg" />
+            <p className="text-xs text-primary-foreground/70">
+              Secretaria de Desenvolvimento Sustentável e Limpeza Urbana
+            </p>
+          </div>
         </div>
       </section>
 
@@ -148,7 +152,7 @@ const Index = () => {
             {[
               { text: "Ecoponto Pajuçara com capacidade média — funciona das 6h às 18h" },
               { text: "EcoBoat retirou 12,4 toneladas de resíduos este mês na Lagoa Mundaú" },
-              { text: "Programa Maceió Sustentável 2030: novos módulos ativados!" },
+              { text: "Programa Maceió Sustentável 2026: novos módulos ativados!" },
             ].map((alert, i) => (
               <div key={i} className="rounded-lg border bg-card p-4 eco-card">
                 <p className="text-sm text-card-foreground">{alert.text}</p>
