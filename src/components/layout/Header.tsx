@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Leaf } from "lucide-react";
+import { Menu, X, Leaf, Building2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
@@ -27,7 +27,15 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b bg-card/80 backdrop-blur-lg">
-      <div className="container flex h-16 items-center justify-between">
+      {/* Institutional bar */}
+      <div className="bg-primary/5 border-b border-primary/10">
+        <div className="container flex items-center justify-center gap-2 py-1.5 text-[11px] text-muted-foreground">
+          <Building2 className="h-3 w-3 text-primary" />
+          <span>Prefeitura de Maceió — Secretaria de Desenvolvimento Sustentável e Limpeza Urbana</span>
+        </div>
+      </div>
+
+      <div className="container flex h-14 items-center justify-between">
         <Link to="/" className="flex items-center gap-2">
           <div className="flex h-9 w-9 items-center justify-center rounded-lg eco-gradient">
             <Leaf className="h-5 w-5 text-primary-foreground" />
