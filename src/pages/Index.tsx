@@ -57,7 +57,7 @@ const Index = () => {
             </a>
           </div>
           <div className="flex flex-col items-center gap-3 mt-4">
-            <img src={logoPrefeitura} alt="Logotipo Prefeitura de Maceió" className="h-24 md:h-32 object-contain drop-shadow-lg" />
+            <img src={logoPrefeitura} alt="Logotipo Prefeitura de Maceió" className="h-32 md:h-44 object-contain drop-shadow-lg" />
             <p className="text-xs text-primary-foreground/70">
               Secretaria de Desenvolvimento Sustentável e Limpeza Urbana
             </p>
