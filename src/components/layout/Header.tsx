@@ -40,8 +40,8 @@ export function Header() {
           <div className="flex h-9 w-9 items-center justify-center rounded-lg eco-gradient">
             <Leaf className="h-5 w-5 text-primary-foreground" />
           </div>
-          <span className="font-display text-xl font-extrabold text-foreground">
-            Eco<span className="text-primary">Fort</span>
+          <span className="font-display text-lg font-extrabold text-foreground leading-tight">
+            Maceió<br /><span className="text-primary">Digital Verde</span>
           </span>
         </Link>
 

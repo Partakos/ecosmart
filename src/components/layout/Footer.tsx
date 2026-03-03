@@ -11,7 +11,7 @@ export function Footer() {
           </div>
           <div className="text-left">
             <span className="font-display font-extrabold text-foreground text-lg">
-              Eco<span className="text-primary">Fort</span>
+              Maceió <span className="text-primary">Digital Verde</span>
             </span>
             <p className="text-[11px] text-muted-foreground leading-tight">Gestão Inteligente de Resíduos</p>
           </div>
@@ -32,7 +32,7 @@ export function Footer() {
         </p>
 
         <div className="flex items-center gap-4 text-xs text-muted-foreground/60">
-          <span>© 2026 EcoFort — Todos os direitos reservados</span>
+          <span>© 2026 Maceió Digital Verde — Todos os direitos reservados</span>
           <span className="hidden sm:inline">•</span>
           <span className="hidden sm:flex items-center gap-1">
             <Globe className="h-3 w-3" /> Tecnologia a serviço da população
