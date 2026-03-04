@@ -3,20 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { CapacityIndicator } from "@/components/ui/capacity-indicator";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
-import L from "leaflet";
-import "leaflet/dist/leaflet.css";
 
-// Fix default marker icon
-const defaultIcon = L.icon({
-  iconUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
-  iconRetinaUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
-  shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
-  popupAnchor: [1, -34],
-});
-L.Marker.prototype.options.icon = defaultIcon;
+const MAPA_EXEMPLO_SRC = "https://www.openstreetmap.org/export/embed.html?bbox=-35.84%2C-9.71%2C-35.64%2C-9.54&layer=mapnik&marker=-9.6358%2C-35.74";
 
 const HORARIO_FUNCIONAMENTO = "Domingo a Domingo, das 6h às 18h";
 
@@ -31,11 +19,6 @@ const ecopontos = [
   { id: 8, name: "Ecoponto Petrópolis", address: "Avenida Jorge de Lima — Petrópolis", capacity: "low" as const, types: ["Reciclável", "Eletrônico", "Entulho"], lat: -9.6120, lng: -35.7290 },
 ];
 
-const capacityColor = (c: string) => {
-  if (c === "low") return "#22c55e";
-  if (c === "medium") return "#eab308";
-  return "#ef4444";
-};
 
 export default function EcoPoints() {
   return (
@@ -66,37 +49,23 @@ export default function EcoPoints() {
         </Button>
       </div>
 
-      {/* Real Map */}
-      <div className="relative mb-8 rounded-2xl overflow-hidden eco-card-elevated">
-        <MapContainer
-          center={[-9.6358, -35.7400]}
-          zoom={13}
-          scrollWheelZoom={true}
-          style={{ height: "420px", width: "100%" }}
-          className="z-0 rounded-2xl"
-        >
-          <TileLayer
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-          />
-          {ecopontos.map((ep) => (
-            <Marker key={ep.id} position={[ep.lat, ep.lng]}>
-              <Popup>
-                <div className="font-sans">
-                  <strong className="text-sm">{ep.name}</strong>
-                  <br />
-                  <span className="text-xs text-gray-600">{ep.address}</span>
-                  <br />
-                  <span className="text-xs font-medium" style={{ color: capacityColor(ep.capacity) }}>
-                    Capacidade: {ep.capacity === "low" ? "Baixa" : ep.capacity === "medium" ? "Média" : "Alta"}
-                  </span>
-                  <br />
-                  <span className="text-[10px] text-gray-500">{ep.types.join(" • ")}</span>
-                </div>
-              </Popup>
-            </Marker>
-          ))}
-        </MapContainer>
+      {/* Example Map */}
+      <div className="relative mb-8 overflow-hidden rounded-2xl border bg-card eco-card-elevated">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b bg-secondary/40 px-4 py-3">
+          <p className="text-sm font-medium text-foreground">Mapa de exemplo para encontrar Ecopontos em Maceió</p>
+          <Button size="sm" variant="outline" asChild>
+            <a href="https://www.openstreetmap.org/?mlat=-9.6358&mlon=-35.74#map=13/-9.6358/-35.74" target="_blank" rel="noopener noreferrer">
+              Abrir mapa completo
+            </a>
+          </Button>
+        </div>
+        <iframe
+          title="Mapa de exemplo dos Ecopontos de Maceió"
+          src={MAPA_EXEMPLO_SRC}
+          className="h-[420px] w-full"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+        />
       </div>
 
       {/* List */}
