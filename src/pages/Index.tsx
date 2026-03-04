@@ -1,4 +1,5 @@
 import { MapPin, CalendarCheck, TreePine, Trophy, BookOpen, Pill, Trash2, HardHat, Waves, Droplets, ShieldAlert, Sofa, TrendingUp, Recycle, BarChart3, Leaf } from "lucide-react";
+import { Link } from "react-router-dom";
 import { ActionCard } from "@/components/ui/action-card";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -49,12 +50,12 @@ const Index = () => {
             Uma solução inovadora que coloca Maceió entre as cidades mais modernas do Nordeste na gestão ambiental, promovendo eficiência, transparência e cuidado com a população.
           </p>
           <div className="flex flex-wrap gap-3 mt-2 justify-center">
-            <a href="/ecopontos" className="inline-flex items-center gap-2 rounded-xl bg-primary-foreground px-6 py-3 font-display font-bold text-primary transition hover:opacity-90">
+            <Link to="/ecopontos" className="inline-flex items-center gap-2 rounded-xl bg-primary-foreground px-6 py-3 font-display font-bold text-primary transition hover:opacity-90">
               <MapPin className="h-5 w-5" /> Encontrar Ecoponto
-            </a>
-            <a href="/agendar-coleta" className="inline-flex items-center gap-2 rounded-xl border-2 border-primary-foreground/40 px-6 py-3 font-display font-bold text-primary-foreground transition hover:bg-primary-foreground/10">
+            </Link>
+            <Link to="/agendar-coleta" className="inline-flex items-center gap-2 rounded-xl border-2 border-primary-foreground/40 px-6 py-3 font-display font-bold text-primary-foreground transition hover:bg-primary-foreground/10">
               <CalendarCheck className="h-5 w-5" /> Agendar Coleta
-            </a>
+            </Link>
           </div>
           <div className="flex flex-col items-center gap-3 mt-4">
             <img src={logoPrefeitura} alt="Logotipo Prefeitura de Maceió" className="h-32 md:h-44 object-contain drop-shadow-lg" />
