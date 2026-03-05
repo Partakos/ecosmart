@@ -11,6 +11,7 @@ import Pharmacies from "./pages/Pharmacies";
 import EcoPoints from "./pages/EcoPoints";
 import Ranking from "./pages/Ranking";
 import AdminDashboard from "./pages/AdminDashboard";
+import MonitoringDashboard from "./pages/MonitoringDashboard";
 import EnvironmentalEducation from "./pages/EnvironmentalEducation";
 import IrregularDisposal from "./pages/IrregularDisposal";
 import VacantLotCleanup from "./pages/VacantLotCleanup";
@@ -51,6 +52,7 @@ const App = () => (
               <Route path="/cidade-limpa" element={<CidadeLimpa />} />
               <Route path="/volumosos" element={<BulkyCollection />} />
               <Route path="/admin" element={<AdminDashboard />} />
+              <Route path="/monitoramento" element={<MonitoringDashboard />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </main>
