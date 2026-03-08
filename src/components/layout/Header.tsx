@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Leaf, Building2 } from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Menu, X, Leaf, Building2, LogIn, LogOut, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/contexts/AuthContext";
 
-const links = [
+const publicLinks = [
   { to: "/", label: "Início" },
   { to: "/ecopontos", label: "Ecopontos" },
   { to: "/agendar-coleta", label: "Coleta" },
@@ -18,16 +19,31 @@ const links = [
   { to: "/poda", label: "Poda" },
   { to: "/ranking", label: "Ranking" },
   { to: "/educacao", label: "Educação" },
-  { to: "/admin", label: "Painel" },
 ];
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+  const { user, hasRole, signOut } = useAuth();
+
+  const links = [
+    ...publicLinks,
+    ...(user && (hasRole("Gerente") || hasRole("ADM"))
+      ? [{ to: "/admin", label: "Painel" }]
+      : []),
+    ...(user && (hasRole("Diretor") || hasRole("ADM"))
+      ? [{ to: "/monitoramento", label: "Monitoramento" }]
+      : []),
+  ];
+
+  const handleSignOut = async () => {
+    await signOut();
+    navigate("/");
+  };
 
   return (
     <header className="sticky top-0 z-50 border-b bg-card/80 backdrop-blur-lg">
-      {/* Institutional bar */}
       <div className="bg-primary/5 border-b border-primary/10">
         <div className="container flex items-center justify-center gap-2 py-1.5 text-[11px] text-muted-foreground">
           <Building2 className="h-3 w-3 text-primary" />
@@ -45,7 +61,6 @@ export function Header() {
           </span>
         </Link>
 
-        {/* Desktop */}
         <nav className="hidden lg:flex items-center gap-0.5">
           {links.map((l) => (
             <Link
@@ -63,13 +78,28 @@ export function Header() {
           ))}
         </nav>
 
-        {/* Mobile toggle */}
-        <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(!open)}>
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </Button>
+        <div className="flex items-center gap-2">
+          {user ? (
+            <div className="hidden lg:flex items-center gap-2">
+              <span className="text-xs text-muted-foreground flex items-center gap-1">
+                <User className="h-3 w-3" />
+                {user.email?.split("@")[0]}
+              </span>
+              <Button variant="ghost" size="sm" onClick={handleSignOut}>
+                <LogOut className="h-4 w-4 mr-1" /> Sair
+              </Button>
+            </div>
+          ) : (
+            <Button variant="default" size="sm" className="hidden lg:flex" onClick={() => navigate("/login")}>
+              <LogIn className="h-4 w-4 mr-1" /> Entrar
+            </Button>
+          )}
+          <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(!open)}>
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </Button>
+        </div>
       </div>
 
-      {/* Mobile menu */}
       {open && (
         <nav className="lg:hidden border-t bg-card animate-fade-in">
           <div className="container flex flex-col py-3 gap-1">
@@ -88,6 +118,15 @@ export function Header() {
                 {l.label}
               </Link>
             ))}
+            {user ? (
+              <Button variant="ghost" className="justify-start mt-2" onClick={handleSignOut}>
+                <LogOut className="h-4 w-4 mr-2" /> Sair ({user.email?.split("@")[0]})
+              </Button>
+            ) : (
+              <Link to="/login" onClick={() => setOpen(false)} className="px-4 py-3 rounded-lg text-base font-medium text-primary">
+                Entrar
+              </Link>
+            )}
           </div>
         </nav>
       )}
