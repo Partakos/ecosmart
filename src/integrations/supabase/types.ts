@@ -343,6 +343,16 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      check_date_available: {
+        Args: { _data: string; _tipo: string }
+        Returns: boolean
+      }
+      get_booked_dates: {
+        Args: { _tipo: string }
+        Returns: {
+          data_agendada: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
