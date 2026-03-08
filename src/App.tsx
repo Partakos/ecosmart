@@ -56,6 +56,7 @@ const App = () => (
                 <Route path="/canais" element={<CanalCleanup />} />
                 <Route path="/cidade-limpa" element={<CidadeLimpa />} />
                 <Route path="/volumosos" element={<BulkyCollection />} />
+                <Route path="/perfil" element={<Profile />} />
                 <Route path="/admin" element={<AdminDashboard />} />
                 <Route path="/monitoramento" element={<MonitoringDashboard />} />
                 <Route path="*" element={<NotFound />} />
