@@ -14,16 +14,282 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      alertas: {
+        Row: {
+          bairro: string | null
+          created_at: string
+          descricao: string
+          foto_url: string | null
+          id: string
+          latitude: number | null
+          localizacao: string | null
+          longitude: number | null
+          prioridade: string
+          status_atendimento: string
+          tipo: string
+          updated_at: string
+        }
+        Insert: {
+          bairro?: string | null
+          created_at?: string
+          descricao: string
+          foto_url?: string | null
+          id?: string
+          latitude?: number | null
+          localizacao?: string | null
+          longitude?: number | null
+          prioridade?: string
+          status_atendimento?: string
+          tipo: string
+          updated_at?: string
+        }
+        Update: {
+          bairro?: string | null
+          created_at?: string
+          descricao?: string
+          foto_url?: string | null
+          id?: string
+          latitude?: number | null
+          localizacao?: string | null
+          longitude?: number | null
+          prioridade?: string
+          status_atendimento?: string
+          tipo?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      calculos_entulho: {
+        Row: {
+          created_at: string
+          endereco: string
+          id: string
+          numero_viagens: number
+          solicitante_nome: string | null
+          solicitante_telefone: string | null
+          status: string
+          taxa_total: number
+          toneladas: number
+        }
+        Insert: {
+          created_at?: string
+          endereco: string
+          id?: string
+          numero_viagens: number
+          solicitante_nome?: string | null
+          solicitante_telefone?: string | null
+          status?: string
+          taxa_total: number
+          toneladas: number
+        }
+        Update: {
+          created_at?: string
+          endereco?: string
+          id?: string
+          numero_viagens?: number
+          solicitante_nome?: string | null
+          solicitante_telefone?: string | null
+          status?: string
+          taxa_total?: number
+          toneladas?: number
+        }
+        Relationships: []
+      }
+      coletas: {
+        Row: {
+          created_at: string
+          data_agendada: string | null
+          data_conclusao: string | null
+          ecoponto_id: string
+          id: string
+          observacoes: string | null
+          peso_coletado_kg: number | null
+          status_coleta: string
+          updated_at: string
+          veiculo_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          data_agendada?: string | null
+          data_conclusao?: string | null
+          ecoponto_id: string
+          id?: string
+          observacoes?: string | null
+          peso_coletado_kg?: number | null
+          status_coleta?: string
+          updated_at?: string
+          veiculo_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          data_agendada?: string | null
+          data_conclusao?: string | null
+          ecoponto_id?: string
+          id?: string
+          observacoes?: string | null
+          peso_coletado_kg?: number | null
+          status_coleta?: string
+          updated_at?: string
+          veiculo_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "coletas_ecoponto_id_fkey"
+            columns: ["ecoponto_id"]
+            isOneToOne: false
+            referencedRelation: "ecopontos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "coletas_veiculo_id_fkey"
+            columns: ["veiculo_id"]
+            isOneToOne: false
+            referencedRelation: "veiculos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ecopontos: {
+        Row: {
+          bairro: string
+          capacidade_max_kg: number
+          created_at: string
+          endereco: string
+          id: string
+          latitude: number | null
+          longitude: number | null
+          nivel_atual_kg: number
+          nome: string
+          status: string
+          tipo: string
+          updated_at: string
+        }
+        Insert: {
+          bairro: string
+          capacidade_max_kg?: number
+          created_at?: string
+          endereco: string
+          id?: string
+          latitude?: number | null
+          longitude?: number | null
+          nivel_atual_kg?: number
+          nome: string
+          status?: string
+          tipo?: string
+          updated_at?: string
+        }
+        Update: {
+          bairro?: string
+          capacidade_max_kg?: number
+          created_at?: string
+          endereco?: string
+          id?: string
+          latitude?: number | null
+          longitude?: number | null
+          nivel_atual_kg?: number
+          nome?: string
+          status?: string
+          tipo?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          nome: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          nome: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          nome?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      veiculos: {
+        Row: {
+          created_at: string
+          id: string
+          latitude: number | null
+          longitude: number | null
+          motorista: string | null
+          placa: string
+          status: string
+          tipo: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          latitude?: number | null
+          longitude?: number | null
+          motorista?: string | null
+          placa: string
+          status?: string
+          tipo?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          latitude?: number | null
+          longitude?: number | null
+          motorista?: string | null
+          placa?: string
+          status?: string
+          tipo?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "ADM" | "Gerente" | "Diretor"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +416,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["ADM", "Gerente", "Diretor"],
+    },
   },
 } as const
