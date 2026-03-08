@@ -24,6 +24,7 @@ import EcoBoat from "./pages/EcoBoat";
 import CanalCleanup from "./pages/CanalCleanup";
 import CidadeLimpa from "./pages/CidadeLimpa";
 import BulkyCollection from "./pages/BulkyCollection";
+import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
