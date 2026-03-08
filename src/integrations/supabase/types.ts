@@ -14,6 +14,60 @@ export type Database = {
   }
   public: {
     Tables: {
+      agendamentos: {
+        Row: {
+          bairro: string | null
+          cpf_solicitante: string | null
+          created_at: string
+          data_agendada: string
+          detalhes: Json | null
+          empresa: string | null
+          endereco: string
+          id: string
+          nome_solicitante: string | null
+          observacoes: string | null
+          status: string
+          telefone: string | null
+          tipo: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          bairro?: string | null
+          cpf_solicitante?: string | null
+          created_at?: string
+          data_agendada: string
+          detalhes?: Json | null
+          empresa?: string | null
+          endereco: string
+          id?: string
+          nome_solicitante?: string | null
+          observacoes?: string | null
+          status?: string
+          telefone?: string | null
+          tipo: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          bairro?: string | null
+          cpf_solicitante?: string | null
+          created_at?: string
+          data_agendada?: string
+          detalhes?: Json | null
+          empresa?: string | null
+          endereco?: string
+          id?: string
+          nome_solicitante?: string | null
+          observacoes?: string | null
+          status?: string
+          telefone?: string | null
+          tipo?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       alertas: {
         Row: {
           bairro: string | null
@@ -196,26 +250,35 @@ export type Database = {
       }
       profiles: {
         Row: {
+          cpf: string | null
           created_at: string
           email: string
+          empresa: string | null
           id: string
           nome: string
+          telefone: string | null
           updated_at: string
           user_id: string
         }
         Insert: {
+          cpf?: string | null
           created_at?: string
           email: string
+          empresa?: string | null
           id?: string
           nome: string
+          telefone?: string | null
           updated_at?: string
           user_id: string
         }
         Update: {
+          cpf?: string | null
           created_at?: string
           email?: string
+          empresa?: string | null
           id?: string
           nome?: string
+          telefone?: string | null
           updated_at?: string
           user_id?: string
         }
