@@ -81,10 +81,10 @@ export function Header() {
         <div className="flex items-center gap-2">
           {user ? (
             <div className="hidden lg:flex items-center gap-2">
-              <span className="text-xs text-muted-foreground flex items-center gap-1">
+              <Link to="/perfil" className="text-xs text-muted-foreground flex items-center gap-1 hover:text-foreground transition-colors">
                 <User className="h-3 w-3" />
                 {user.email?.split("@")[0]}
-              </span>
+              </Link>
               <Button variant="ghost" size="sm" onClick={handleSignOut}>
                 <LogOut className="h-4 w-4 mr-1" /> Sair
               </Button>
@@ -119,9 +119,14 @@ export function Header() {
               </Link>
             ))}
             {user ? (
-              <Button variant="ghost" className="justify-start mt-2" onClick={handleSignOut}>
-                <LogOut className="h-4 w-4 mr-2" /> Sair ({user.email?.split("@")[0]})
-              </Button>
+              <>
+                <Link to="/perfil" onClick={() => setOpen(false)} className="px-4 py-3 rounded-lg text-base font-medium text-muted-foreground hover:bg-muted flex items-center gap-2">
+                  <User className="h-4 w-4" /> Meu Perfil
+                </Link>
+                <Button variant="ghost" className="justify-start mt-2" onClick={handleSignOut}>
+                  <LogOut className="h-4 w-4 mr-2" /> Sair ({user.email?.split("@")[0]})
+                </Button>
+              </>
             ) : (
               <Link to="/login" onClick={() => setOpen(false)} className="px-4 py-3 rounded-lg text-base font-medium text-primary">
                 Entrar

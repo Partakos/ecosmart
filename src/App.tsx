@@ -24,6 +24,7 @@ import EcoBoat from "./pages/EcoBoat";
 import CanalCleanup from "./pages/CanalCleanup";
 import CidadeLimpa from "./pages/CidadeLimpa";
 import BulkyCollection from "./pages/BulkyCollection";
+import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -55,6 +56,7 @@ const App = () => (
                 <Route path="/canais" element={<CanalCleanup />} />
                 <Route path="/cidade-limpa" element={<CidadeLimpa />} />
                 <Route path="/volumosos" element={<BulkyCollection />} />
+                <Route path="/perfil" element={<Profile />} />
                 <Route path="/admin" element={<AdminDashboard />} />
                 <Route path="/monitoramento" element={<MonitoringDashboard />} />
                 <Route path="*" element={<NotFound />} />

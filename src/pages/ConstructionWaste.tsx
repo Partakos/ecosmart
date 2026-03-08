@@ -12,7 +12,19 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Textarea } from "@/components/ui/textarea";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { format } from "date-fns";
+import { ptBR } from "date-fns/locale";
+import { cn } from "@/lib/utils";
 import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/contexts/AuthContext";
+import { useProfile } from "@/hooks/useProfile";
+import { useBookedDates } from "@/hooks/useBookedDates";
+import AuthGate from "@/components/AuthGate";
+import EntulhoCalculator from "@/components/EntulhoCalculator";
+import { CalendarIcon } from "lucide-react";
 
 const pontoCriticos = [
   { local: "Av. Durval de Góes Monteiro — Tabuleiro", status: "Crítico", volume: "~12m³", recorrente: true },
@@ -30,8 +42,75 @@ const indicadores = {
 };
 
 export default function ConstructionWaste() {
+  const { user } = useAuth();
+  const { profile } = useProfile();
   const [solicitado, setSolicitado] = useState(false);
   const [cadastroConstrutora, setCadastroConstrutora] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [entulhoDate, setEntulhoDate] = useState<Date>();
+  const [endereco, setEndereco] = useState("");
+  const [volume, setVolume] = useState("");
+  const [tipoMaterial, setTipoMaterial] = useState("");
+  const [telefone, setTelefone] = useState("");
+  const [obs, setObs] = useState("");
+  const [toneladas, setToneladas] = useState("");
+  const [valorTonelada, setValorTonelada] = useState("");
+
+  const bookedEntulho = useBookedDates("entulho");
+
+  // Auto-fill from profile
+  useState(() => {
+    if (profile?.telefone) setTelefone(profile.telefone);
+  });
+
+  const handleSolicitar = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!user || !entulhoDate) return;
+    setSubmitting(true);
+
+    const toneladasNum = parseFloat(toneladas) || 0;
+    const valorToneladaNum = parseFloat(valorTonelada) || 0;
+    const numViagens = Math.ceil(toneladasNum / 5);
+    const taxaTotal = toneladasNum * valorToneladaNum;
+
+    // Save to agendamentos
+    const { error } = await supabase.from("agendamentos").insert({
+      user_id: user.id,
+      tipo: "entulho",
+      data_agendada: format(entulhoDate, "yyyy-MM-dd"),
+      endereco,
+      telefone: telefone || profile?.telefone || null,
+      nome_solicitante: profile?.nome || null,
+      cpf_solicitante: profile?.cpf || null,
+      empresa: profile?.empresa || null,
+      observacoes: obs,
+      detalhes: { volume, tipoMaterial, toneladas: toneladasNum, valorTonelada: valorToneladaNum, numViagens, taxaTotal },
+    } as any);
+
+    // Also save to calculos_entulho
+    if (!error) {
+      await supabase.from("calculos_entulho").insert({
+        endereco,
+        toneladas: toneladasNum,
+        numero_viagens: numViagens,
+        taxa_total: taxaTotal,
+        solicitante_nome: profile?.nome || null,
+        solicitante_telefone: telefone || profile?.telefone || null,
+      });
+    }
+
+    setSubmitting(false);
+    if (error) {
+      if (error.code === "23505") {
+        toast.error("Esta data já está reservada para coleta de entulho.");
+      } else {
+        toast.error(error.message);
+      }
+    } else {
+      setSolicitado(true);
+      toast.success("Solicitação de coleta de entulho enviada!");
+    }
+  };
 
   return (
     <div className="container max-w-5xl py-10">
@@ -46,86 +125,117 @@ export default function ConstructionWaste() {
       </div>
 
       <Tabs defaultValue="cidadao" className="space-y-6">
-        <TabsList className="grid w-full grid-cols-3 h-12">
-          <TabsTrigger value="cidadao" className="text-sm sm:text-base">📲 Solicitar Coleta</TabsTrigger>
-          <TabsTrigger value="construtora" className="text-sm sm:text-base">🏗️ Construtoras</TabsTrigger>
-          <TabsTrigger value="indicadores" className="text-sm sm:text-base">📊 Indicadores</TabsTrigger>
+        <TabsList className="grid w-full grid-cols-4 h-12">
+          <TabsTrigger value="cidadao" className="text-xs sm:text-sm">📲 Solicitar Coleta</TabsTrigger>
+          <TabsTrigger value="calculadora" className="text-xs sm:text-sm">🧮 Calculadora</TabsTrigger>
+          <TabsTrigger value="construtora" className="text-xs sm:text-sm">🏗️ Construtoras</TabsTrigger>
+          <TabsTrigger value="indicadores" className="text-xs sm:text-sm">📊 Indicadores</TabsTrigger>
         </TabsList>
 
-        {/* Cidadão */}
+        {/* Solicitar Coleta */}
         <TabsContent value="cidadao">
-          {solicitado ? (
-            <Card className="eco-card text-center">
-              <CardContent className="py-12 space-y-4">
-                <CheckCircle2 className="mx-auto h-16 w-16 text-primary" />
-                <h2 className="font-display text-2xl font-bold">Coleta Solicitada!</h2>
-                <p className="text-muted-foreground">Protocolo: <strong className="text-primary">RCC-2026-0456</strong></p>
-                <p className="text-sm text-muted-foreground">Equipe entrará em contato para agendamento.</p>
-                <Button variant="outline" className="mt-4" onClick={() => setSolicitado(false)}>Nova solicitação</Button>
-              </CardContent>
-            </Card>
-          ) : (
-            <Card className="eco-card">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2"><Truck className="h-5 w-5 text-primary" /> Solicitar Coleta de Entulho</CardTitle>
-                <CardDescription>Informe o volume, envie foto e agende a retirada.</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); setSolicitado(true); toast.success("Solicitação de coleta de entulho enviada!"); }}>
-                  <div className="grid gap-4 sm:grid-cols-2">
+          <AuthGate message="Faça login para solicitar coleta de entulho.">
+            {solicitado ? (
+              <Card className="eco-card text-center">
+                <CardContent className="py-12 space-y-4">
+                  <CheckCircle2 className="mx-auto h-16 w-16 text-primary" />
+                  <h2 className="font-display text-2xl font-bold">Coleta Solicitada!</h2>
+                  <p className="text-muted-foreground">Equipe entrará em contato para confirmação.</p>
+                  <Button variant="outline" className="mt-4" onClick={() => setSolicitado(false)}>Nova solicitação</Button>
+                </CardContent>
+              </Card>
+            ) : (
+              <Card className="eco-card">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2"><Truck className="h-5 w-5 text-primary" /> Solicitar Coleta de Entulho</CardTitle>
+                  <CardDescription>Informe o volume, tipo e agende a retirada.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <form className="space-y-4" onSubmit={handleSolicitar}>
                     <div className="space-y-2">
-                      <Label>Endereço</Label>
-                      <Input placeholder="Rua, número, bairro" required />
+                      <Label>Data do agendamento</Label>
+                      <Popover>
+                        <PopoverTrigger asChild>
+                          <Button variant="outline" className={cn("w-full justify-start text-left font-normal", !entulhoDate && "text-muted-foreground")}>
+                            <CalendarIcon className="mr-2 h-4 w-4" />
+                            {entulhoDate ? format(entulhoDate, "PPP", { locale: ptBR }) : "Selecione a data"}
+                          </Button>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0" align="start">
+                          <Calendar mode="single" selected={entulhoDate} onSelect={setEntulhoDate} disabled={(d) => d < new Date() || bookedEntulho.some(b => b.toDateString() === d.toDateString())} className={cn("p-3 pointer-events-auto")} />
+                        </PopoverContent>
+                      </Popover>
                     </div>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <div className="space-y-2">
+                        <Label>Endereço</Label>
+                        <Input placeholder="Rua, número, bairro" required value={endereco} onChange={(e) => setEndereco(e.target.value)} />
+                      </div>
+                      <div className="space-y-2">
+                        <Label>Volume Estimado</Label>
+                        <Select value={volume} onValueChange={setVolume}>
+                          <SelectTrigger><SelectValue placeholder="Selecione" /></SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="1">Até 1m³ (pequeno)</SelectItem>
+                            <SelectItem value="3">Até 3m³ (médio)</SelectItem>
+                            <SelectItem value="5">Até 5m³ (grande)</SelectItem>
+                            <SelectItem value="10">Acima de 5m³ (grande gerador)</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <div className="space-y-2">
+                        <Label>Tipo de Material</Label>
+                        <Select value={tipoMaterial} onValueChange={setTipoMaterial}>
+                          <SelectTrigger><SelectValue placeholder="Selecione" /></SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="concreto">Concreto / Alvenaria</SelectItem>
+                            <SelectItem value="ceramica">Cerâmica / Azulejo</SelectItem>
+                            <SelectItem value="madeira">Madeira</SelectItem>
+                            <SelectItem value="misto">Misto</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div className="space-y-2">
+                        <Label>Telefone</Label>
+                        <Input placeholder="(82) 99999-0000" required value={telefone} onChange={(e) => setTelefone(e.target.value)} />
+                      </div>
+                    </div>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <div className="space-y-2">
+                        <Label>Toneladas estimadas</Label>
+                        <Input type="number" step="0.1" min="0.1" placeholder="Ex: 2.5" value={toneladas} onChange={(e) => setToneladas(e.target.value)} />
+                      </div>
+                      <div className="space-y-2">
+                        <Label>Valor por tonelada (R$)</Label>
+                        <Input type="number" step="1" min="1" placeholder="Ex: 150" value={valorTonelada} onChange={(e) => setValorTonelada(e.target.value)} />
+                      </div>
+                    </div>
+                    {toneladas && valorTonelada && (
+                      <div className="rounded-lg bg-primary/5 p-4 grid grid-cols-3 gap-3 text-center text-sm">
+                        <div><p className="font-bold text-primary">{Math.ceil(parseFloat(toneladas) / 5)}</p><p className="text-xs text-muted-foreground">Viagens est.</p></div>
+                        <div><p className="font-bold text-primary">R$ {parseFloat(valorTonelada).toFixed(0)}</p><p className="text-xs text-muted-foreground">por tonelada</p></div>
+                        <div><p className="font-bold text-primary">R$ {(parseFloat(toneladas) * parseFloat(valorTonelada)).toFixed(2)}</p><p className="text-xs text-muted-foreground">Total est.</p></div>
+                      </div>
+                    )}
                     <div className="space-y-2">
-                      <Label>Volume Estimado</Label>
-                      <Select>
-                        <SelectTrigger><SelectValue placeholder="Selecione" /></SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="1">Até 1m³ (pequeno)</SelectItem>
-                          <SelectItem value="3">Até 3m³ (médio)</SelectItem>
-                          <SelectItem value="5">Até 5m³ (grande)</SelectItem>
-                          <SelectItem value="10">Acima de 5m³ (grande gerador)</SelectItem>
-                        </SelectContent>
-                      </Select>
+                      <Label>Observações</Label>
+                      <Textarea placeholder="Informações adicionais..." value={obs} onChange={(e) => setObs(e.target.value)} />
                     </div>
-                  </div>
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <div className="space-y-2">
-                      <Label>Tipo de Material</Label>
-                      <Select>
-                        <SelectTrigger><SelectValue placeholder="Selecione" /></SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="concreto">Concreto / Alvenaria</SelectItem>
-                          <SelectItem value="ceramica">Cerâmica / Azulejo</SelectItem>
-                          <SelectItem value="madeira">Madeira</SelectItem>
-                          <SelectItem value="misto">Misto</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <div className="space-y-2">
-                      <Label>Telefone</Label>
-                      <Input placeholder="(82) 99999-0000" required />
-                    </div>
-                  </div>
-                  <div className="space-y-2">
-                    <Label>Foto do entulho</Label>
-                    <div className="flex items-center gap-2 rounded-lg border-2 border-dashed border-border p-6 justify-center cursor-pointer hover:bg-muted transition-colors">
-                      <Camera className="h-5 w-5 text-muted-foreground" />
-                      <span className="text-sm text-muted-foreground">Clique para enviar foto</span>
-                    </div>
-                  </div>
-                  <div className="space-y-2">
-                    <Label>Observações</Label>
-                    <Textarea placeholder="Informações adicionais (acesso, horário preferido...)" />
-                  </div>
-                  <Button type="submit" className="w-full gap-2 py-6 text-base">
-                    <CalendarCheck className="h-5 w-5" /> Solicitar Coleta
-                  </Button>
-                </form>
-              </CardContent>
-            </Card>
-          )}
+                    <Button type="submit" className="w-full gap-2 py-6 text-base" disabled={submitting || !entulhoDate}>
+                      <CalendarCheck className="h-5 w-5" /> {submitting ? "Enviando..." : "Solicitar Coleta"}
+                    </Button>
+                  </form>
+                </CardContent>
+              </Card>
+            )}
+          </AuthGate>
+        </TabsContent>
+
+        {/* Calculadora */}
+        <TabsContent value="calculadora">
+          <EntulhoCalculator />
         </TabsContent>
 
         {/* Construtoras */}
@@ -158,8 +268,7 @@ export default function ConstructionWaste() {
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div className="space-y-2">
                       <Label>Volume Mensal Estimado</Label>
-                      <Select>
-                        <SelectTrigger><SelectValue placeholder="Selecione" /></SelectTrigger>
+                      <Select><SelectTrigger><SelectValue placeholder="Selecione" /></SelectTrigger>
                         <SelectContent>
                           <SelectItem value="10">Até 10m³/mês</SelectItem>
                           <SelectItem value="30">10–30m³/mês</SelectItem>
@@ -170,15 +279,11 @@ export default function ConstructionWaste() {
                     </div>
                     <div className="space-y-2"><Label>Telefone</Label><Input placeholder="(82) 99999-0000" required /></div>
                   </div>
-                  <Button type="submit" className="w-full gap-2 py-6 text-base">
-                    <FileCheck className="h-5 w-5" /> Cadastrar Construtora
-                  </Button>
+                  <Button type="submit" className="w-full gap-2 py-6 text-base"><FileCheck className="h-5 w-5" /> Cadastrar Construtora</Button>
                 </form>
               </CardContent>
             </Card>
           )}
-
-          {/* Pontos críticos */}
           <Card className="eco-card">
             <CardHeader>
               <CardTitle className="flex items-center gap-2"><AlertTriangle className="h-5 w-5 text-accent" /> Pontos Críticos de Entulho</CardTitle>
@@ -191,9 +296,7 @@ export default function ConstructionWaste() {
                     <p className="font-medium text-sm flex items-center gap-2"><MapPin className="h-3.5 w-3.5 text-primary" /> {p.local}</p>
                     <p className="text-xs text-muted-foreground">Volume: {p.volume} {p.recorrente && "• Reincidente"}</p>
                   </div>
-                  <Badge variant="outline" className={p.status === "Crítico" ? "bg-destructive/15 text-destructive border-destructive/30" : p.status === "Moderado" ? "bg-accent/20 text-accent-foreground border-accent/30" : "bg-primary/10 text-primary border-primary/30"}>
-                    {p.status}
-                  </Badge>
+                  <Badge variant="outline" className={p.status === "Crítico" ? "bg-destructive/15 text-destructive border-destructive/30" : p.status === "Moderado" ? "bg-accent/20 text-accent-foreground border-accent/30" : "bg-primary/10 text-primary border-primary/30"}>{p.status}</Badge>
                 </div>
               ))}
             </CardContent>
@@ -229,16 +332,12 @@ export default function ConstructionWaste() {
             </CardContent>
           </Card>
           <Card className="eco-card">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2"><Recycle className="h-5 w-5 text-primary" /> Central de Reciclagem de Entulho</CardTitle>
-            </CardHeader>
+            <CardHeader><CardTitle className="flex items-center gap-2"><Recycle className="h-5 w-5 text-primary" /> Central de Reciclagem de Entulho</CardTitle></CardHeader>
             <CardContent className="space-y-3">
               <p className="text-sm text-muted-foreground">Entulho transformado em materiais reaproveitáveis para obras públicas.</p>
               <div className="grid grid-cols-3 gap-3">
                 {["Base para pavimentação", "Brita reciclada", "Obras públicas"].map((d) => (
-                  <div key={d} className="rounded-lg bg-secondary p-4 text-center">
-                    <p className="text-sm font-medium">{d}</p>
-                  </div>
+                  <div key={d} className="rounded-lg bg-secondary p-4 text-center"><p className="text-sm font-medium">{d}</p></div>
                 ))}
               </div>
             </CardContent>
