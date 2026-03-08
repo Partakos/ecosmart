@@ -81,10 +81,10 @@ export function Header() {
         <div className="flex items-center gap-2">
           {user ? (
             <div className="hidden lg:flex items-center gap-2">
-              <span className="text-xs text-muted-foreground flex items-center gap-1">
+              <Link to="/perfil" className="text-xs text-muted-foreground flex items-center gap-1 hover:text-foreground transition-colors">
                 <User className="h-3 w-3" />
                 {user.email?.split("@")[0]}
-              </span>
+              </Link>
               <Button variant="ghost" size="sm" onClick={handleSignOut}>
                 <LogOut className="h-4 w-4 mr-1" /> Sair
               </Button>
