@@ -6,11 +6,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { User, Save, Building2, Phone, CreditCard } from "lucide-react";
+import { User, Save, Building2, Phone, CreditCard, Eye } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 
 export default function Profile() {
-  const { user, loading: authLoading } = useAuth();
+  const { user, loading: authLoading, hasRole } = useAuth();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [nome, setNome] = useState("");
@@ -104,6 +104,23 @@ export default function Profile() {
               {loading ? "Salvando..." : "Salvar Perfil"}
             </Button>
           </form>
+
+          {/* Simulation button for ADM/Gerente */}
+          {(hasRole("ADM") || hasRole("Gerente")) && (
+            <div className="mt-6 pt-4 border-t border-border">
+              <Button
+                variant="outline"
+                className="w-full border-amber-300 text-amber-700 hover:bg-amber-50"
+                onClick={() => navigate("/simulacao")}
+              >
+                <Eye className="h-4 w-4 mr-2" />
+                🎮 Modo Simulação — Ver Dashboard Completo
+              </Button>
+              <p className="text-[10px] text-muted-foreground text-center mt-2">
+                Visualize como o sistema funciona com dados robustos simulados
+              </p>
+            </div>
+          )}
         </CardContent>
       </Card>
     </div>

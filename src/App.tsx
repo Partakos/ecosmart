@@ -25,6 +25,7 @@ import CanalCleanup from "./pages/CanalCleanup";
 import CidadeLimpa from "./pages/CidadeLimpa";
 import BulkyCollection from "./pages/BulkyCollection";
 import Profile from "./pages/Profile";
+import SimulationDashboard from "./pages/SimulationDashboard";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -59,6 +60,7 @@ const App = () => (
                 <Route path="/perfil" element={<Profile />} />
                 <Route path="/admin" element={<AdminDashboard />} />
                 <Route path="/monitoramento" element={<MonitoringDashboard />} />
+                <Route path="/simulacao" element={<SimulationDashboard />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </main>
