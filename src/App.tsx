@@ -60,6 +60,7 @@ const App = () => (
                 <Route path="/perfil" element={<Profile />} />
                 <Route path="/admin" element={<AdminDashboard />} />
                 <Route path="/monitoramento" element={<MonitoringDashboard />} />
+                <Route path="/simulacao" element={<SimulationDashboard />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </main>
